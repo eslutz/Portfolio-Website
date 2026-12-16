@@ -3,8 +3,8 @@
   gap: 2rem;
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: 300px 1fr;
-  grid-template-columns: 300px 1fr;
+  -ms-grid-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 300px minmax(0, 1fr);
   margin: 0 0 3rem 0;
   padding: 0 0 2rem 0;
   border-bottom: 0.15rem solid var(--color-border);
@@ -12,4 +12,17 @@
 
 .project:last-child {
   border-bottom: none;
+}
+
+@media (max-width: 58em) {
+  .project {
+    grid-template-columns: 275px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44em) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.8rem;
+  }
 }

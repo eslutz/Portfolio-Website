@@ -240,12 +240,23 @@ p {
   transform: scale(1.025);
 }
 
-.image-shadow {
+.image-shadow,
+app-project .project-copy img {
   border-radius: 5px;
   -webkit-box-shadow: 0 1.2rem 6.4rem var(--color-image-shadow);
   box-shadow: 0 1.2rem 6.4rem var(--color-image-shadow);
   overflow: hidden;
   margin: 2rem 0;
+}
+
+/* Rich-text images have no Angular scope attribute; size them like project media. */
+app-project .project-image,
+app-project .project-copy img {
+  display: block;
+  border-radius: 5px;
+  inline-size: auto;
+  max-inline-size: min(100%, var(--project-media-max-width, 50rem));
+  block-size: auto;
 }
 
 /* LINK */

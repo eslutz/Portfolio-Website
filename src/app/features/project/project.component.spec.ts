@@ -42,6 +42,19 @@ describe('ProjectComponent', () => {
     expect(demoLink?.getAttribute('rel')).toBeNull();
   });
 
+  it('keeps inline screenshots in the responsive project copy', () => {
+    fixture.componentRef.setInput('project', {
+      ...baseProject,
+      description: 'Project details <img src="/assets/title.jpg" width="260" alt="Title screen">',
+      imageSrc: '/assets/gameplay.jpg',
+    });
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.project-copy img')?.getAttribute('src')).toBe('/assets/title.jpg');
+    expect(element.querySelector('.project-image')?.getAttribute('src')).toBe('/assets/gameplay.jpg');
+  });
+
   it('keeps external demo links opening in a new tab', () => {
     fixture.componentRef.setInput('project', {
       ...baseProject,
