@@ -13,9 +13,9 @@ class RuntimeStub {
   readonly running = signal(false);
   readonly error = signal<string | null>(null);
 
-  readonly load = jasmine.createSpy('load');
-  readonly submit = jasmine.createSpy('submit');
-  readonly reset = jasmine.createSpy('reset');
+  readonly load = vi.fn().mockName('load');
+  readonly submit = vi.fn().mockName('submit');
+  readonly reset = vi.fn().mockName('reset');
 }
 
 describe('TerminalGameComponent', () => {
@@ -54,7 +54,8 @@ describe('TerminalGameComponent', () => {
   it('loads the game id from route data and renders the terminal output', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(runtime.load).toHaveBeenCalledOnceWith('space-adventure');
+    expect(runtime.load).toHaveBeenCalledTimes(1);
+    expect(runtime.load).toHaveBeenCalledWith('space-adventure');
     expect(element.querySelector('h1')?.textContent).toContain(
       'Space Adventure Text Game'
     );
@@ -79,7 +80,8 @@ describe('TerminalGameComponent', () => {
     submit!.click();
     fixture.detectChanges();
 
-    expect(runtime.submit).toHaveBeenCalledOnceWith('help');
+    expect(runtime.submit).toHaveBeenCalledTimes(1);
+    expect(runtime.submit).toHaveBeenCalledWith('help');
     expect(input!.value).toBe('');
   });
 

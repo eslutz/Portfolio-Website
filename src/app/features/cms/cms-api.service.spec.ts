@@ -93,7 +93,7 @@ describe('CmsApiService', () => {
 
     const req = httpMock.expectOne('/api/cms/media');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body instanceof FormData).toBeTrue();
+    expect(req.request.body instanceof FormData).toBe(true);
     req.flush({
       url: 'https://media.example/projects/image.png',
       blobName: 'projects/image.png',

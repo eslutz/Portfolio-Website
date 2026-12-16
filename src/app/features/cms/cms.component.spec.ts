@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Meta } from '@angular/platform-browser';
 import { defer, of, throwError } from 'rxjs';
@@ -95,6 +95,11 @@ describe('CmsComponent', () => {
     fixture = TestBed.createComponent(CmsComponent);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
   it('sets the robots meta tag to noindex while active', () => {
     fixture.detectChanges();
 
@@ -104,7 +109,7 @@ describe('CmsComponent', () => {
   });
 
   it('activates the CMS theme controls while active', () => {
-    spyOn(themeService, 'activateCmsTheme').and.callThrough();
+    vi.spyOn(themeService, 'activateCmsTheme');
 
     fixture.detectChanges();
 
@@ -126,10 +131,11 @@ describe('CmsComponent', () => {
     expect(document.documentElement.getAttribute('data-cms-theme')).toBe('dark');
   });
 
-  it('retries transient CMS authorization failures while loading content', fakeAsync(() => {
+  it('retries transient CMS authorization failures while loading content', () => {
+    vi.useFakeTimers();
     const cmsApi = TestBed.inject(CmsApiService);
     let homeAttempts = 0;
-    spyOn(cmsApi, 'getComponent').and.callFake(<T>(component: string) => {
+    vi.spyOn(cmsApi, 'getComponent').mockImplementation(<T>(component: string) => {
       if (component === 'home') {
         return defer(() => {
           homeAttempts += 1;
@@ -183,7 +189,7 @@ describe('CmsComponent', () => {
     });
 
     fixture.detectChanges();
-    tick(1200);
+    vi.advanceTimersByTime(1200);
     fixture.detectChanges();
 
     expect(homeAttempts).toBe(2);
@@ -191,5 +197,5 @@ describe('CmsComponent', () => {
     expect(fixture.componentInstance.homeForm.controls.title.value).toBe(
       'Home after retry'
     );
-  }));
+  });
 });

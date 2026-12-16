@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { fakeAsync, tick } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
@@ -44,16 +43,15 @@ describe('AppComponent', () => {
     expect(element.querySelector('app-footer')).toBeTruthy();
   });
 
-  it('hides the public navigation and footer on chrome-free routes', fakeAsync(() => {
+  it('hides the public navigation and footer on chrome-free routes', async () => {
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(AppComponent);
 
-    router.navigateByUrl('/cms');
-    tick();
+    await router.navigateByUrl('/cms');
     fixture.detectChanges();
 
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('app-navigation')).toBeFalsy();
     expect(element.querySelector('app-footer')).toBeFalsy();
-  }));
+  });
 });

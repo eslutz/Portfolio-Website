@@ -158,6 +158,19 @@ jobs:
           npm run build
           cp staticwebapp.config.json dist/portfolio/browser/staticwebapp.config.json
 
+      # Upload the runner-built API so the deployment does not rebuild it with Oryx.
+      - name: Set up .NET for API publishing
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '10.0.200'
+
+      - name: Publish and verify API
+        run: |
+          dotnet publish api/PortfolioApi.csproj -c Release -o api-publish
+          test -s api-publish/functions.metadata
+          test -s api-publish/host.json
+          test -s api-publish/PortfolioApi.dll
+
       - name: Build and deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -165,7 +178,8 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: dist/portfolio/browser
-          api_location: api
+          api_location: api-publish
+          skip_api_build: true
           output_location: ''
           skip_app_build: true
 
@@ -195,6 +209,19 @@ jobs:
           npm run build
           cp staticwebapp.config.json dist/portfolio/browser/staticwebapp.config.json
 
+      # Upload the runner-built API so the deployment does not rebuild it with Oryx.
+      - name: Set up .NET for API publishing
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '10.0.200'
+
+      - name: Publish and verify API
+        run: |
+          dotnet publish api/PortfolioApi.csproj -c Release -o api-publish
+          test -s api-publish/functions.metadata
+          test -s api-publish/host.json
+          test -s api-publish/PortfolioApi.dll
+
       - name: Build and deploy preview
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -202,7 +229,8 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: dist/portfolio/browser
-          api_location: api
+          api_location: api-publish
+          skip_api_build: true
           output_location: ''
           skip_app_build: true
 

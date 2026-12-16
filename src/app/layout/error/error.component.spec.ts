@@ -7,7 +7,7 @@ describe('ErrorComponent', () => {
   let fixture: ComponentFixture<ErrorComponent>;
 
   beforeEach(async () => {
-    jasmine.clock().install();
+    vi.useFakeTimers();
 
     await TestBed.configureTestingModule({
       imports: [ErrorComponent],
@@ -19,39 +19,39 @@ describe('ErrorComponent', () => {
 
   afterEach(() => {
     fixture.destroy();
-    jasmine.clock().uninstall();
+    vi.useRealTimers();
   });
 
   it('counts down once per second', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.countdown()).toBe(15);
-    jasmine.clock().tick(3000);
+    vi.advanceTimersByTime(3000);
     expect(fixture.componentInstance.countdown()).toBe(12);
   });
 
   it('navigates home and stops when the countdown reaches zero', () => {
     const router = TestBed.inject(Router);
-    const navigateSpy = spyOn(router, 'navigateByUrl');
+    const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     fixture.detectChanges();
 
-    jasmine.clock().tick(15000);
+    vi.advanceTimersByTime(15000);
     expect(fixture.componentInstance.countdown()).toBe(0);
     expect(navigateSpy).toHaveBeenCalledWith('/');
 
-    jasmine.clock().tick(5000);
+    vi.advanceTimersByTime(5000);
     expect(fixture.componentInstance.countdown()).toBe(0);
   });
 
   it('clears its interval on destroy', () => {
     fixture.detectChanges();
 
-    jasmine.clock().tick(2000);
+    vi.advanceTimersByTime(2000);
     expect(fixture.componentInstance.countdown()).toBe(13);
 
     fixture.destroy();
 
-    jasmine.clock().tick(10000);
+    vi.advanceTimersByTime(10000);
     expect(fixture.componentInstance.countdown()).toBe(13);
   });
 });
