@@ -13,9 +13,9 @@ class RuntimeStub {
   readonly running = signal(false);
   readonly error = signal<string | null>(null);
 
-  readonly load = jasmine.createSpy('load');
-  readonly submit = jasmine.createSpy('submit');
-  readonly reset = jasmine.createSpy('reset');
+  readonly load = vi.fn().mockName('load');
+  readonly submit = vi.fn().mockName('submit');
+  readonly reset = vi.fn().mockName('reset');
 }
 
 describe('TerminalGameComponent', () => {

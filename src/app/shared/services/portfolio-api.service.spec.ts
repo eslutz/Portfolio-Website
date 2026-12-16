@@ -19,7 +19,7 @@ describe('PortfolioApiService', () => {
 
   beforeEach(() => {
     now = 1700000000000;
-    spyOn(Date, 'now').and.callFake(() => now);
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
 
     TestBed.configureTestingModule({
       providers: [provideHttpClient(withXhr()), provideHttpClientTesting()],
@@ -30,6 +30,7 @@ describe('PortfolioApiService', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     httpMock.verify();
   });
 

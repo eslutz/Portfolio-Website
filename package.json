@@ -24,9 +24,9 @@
     "swa:start": "npm run build && dotnet build && swa start ./dist/portfolio/browser --api-location=./api",
     "lint": "ng lint",
     "test": "ng test",
-    "test:angular:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "test:angular:ci": "ng test --watch=false",
     "test:adapters": "python3 scripts/test-python-game-adapters.py",
-    "test:ci": "ng test --watch=false --browsers=ChromeHeadless && python3 scripts/test-python-game-adapters.py",
+    "test:ci": "npm run test:angular:ci && python3 scripts/test-python-game-adapters.py",
     "migrate:media": "node scripts/migrate-media-to-blob.mjs"
   },
   "private": true,
@@ -46,23 +46,27 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^22.1.3",
+    "@angular/build": "^22.2.5",
     "@angular/cli": "^22.1.3",
     "@angular/compiler-cli": "^22.1.0",
     "@eslint/js": "^10.0.1",
-    "@types/jasmine": "^6.0.0",
     "angular-eslint": "^22.6.0",
     "eslint": "^10.8.0",
     "istanbul-lib-instrument": "^6.0.3",
-    "jasmine-core": "^6.3.0",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "^3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-jasmine": "^5.1.0",
-    "karma-jasmine-html-reporter": "^2.2.0",
+    "jsdom": "^31.3.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "css-what": "8.1.0",
+    "http-proxy-middleware": "4.2.1",
+    "minimatch@>=7": "11.0.8",
+    "terser": "5.51.3",
+    "ws@^8": "8.23.0"
   }
 }

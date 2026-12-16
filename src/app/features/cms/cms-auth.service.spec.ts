@@ -54,7 +54,7 @@ describe('CmsAuthService', () => {
         userDetails: 'eslutz',
         userRoles: ['authenticated', 'portfolio_admin'],
       })
-    ).toBeTrue();
+    ).toBe(true);
 
     expect(
       service.isAdmin({
@@ -63,7 +63,7 @@ describe('CmsAuthService', () => {
         userDetails: 'someone-else',
         userRoles: ['authenticated', 'portfolio_admin'],
       })
-    ).toBeFalse();
+    ).toBe(false);
 
     expect(
       service.isAdmin({
@@ -72,6 +72,6 @@ describe('CmsAuthService', () => {
         userDetails: 'eslutz',
         userRoles: ['authenticated'],
       })
-    ).toBeFalse();
+    ).toBe(false);
   });
 });

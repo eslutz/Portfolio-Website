@@ -105,7 +105,7 @@ describe('PythonGameRuntimeService', () => {
   it('loads a game by posting a load message to the worker', () => {
     service.load('space-adventure');
 
-    expect(service.loading()).toBeTrue();
+    expect(service.loading()).toBe(true);
     expect(fakeWorker.messages).toEqual([
       { type: 'load', gameId: 'space-adventure' },
     ]);
@@ -120,15 +120,15 @@ describe('PythonGameRuntimeService', () => {
 
     expect(service.output()).toEqual(['Welcome']);
     expect(service.prompt()).toBe('=> ');
-    expect(service.ready()).toBeTrue();
-    expect(service.loading()).toBeFalse();
+    expect(service.ready()).toBe(true);
+    expect(service.loading()).toBe(false);
 
     fakeWorker.dispatchMessage({ type: 'done' });
-    expect(service.running()).toBeFalse();
+    expect(service.running()).toBe(false);
 
     fakeWorker.dispatchMessage({ type: 'error', message: 'Python failed' });
     expect(service.error()).toBe('Python failed');
-    expect(service.ready()).toBeFalse();
+    expect(service.ready()).toBe(false);
   });
 
   it('posts input and reset messages to the loaded worker', () => {
@@ -138,10 +138,10 @@ describe('PythonGameRuntimeService', () => {
     service.submit('help');
     service.reset();
 
-    expect(fakeWorker.messages).toContain(
-      jasmine.objectContaining({ type: 'input', value: 'help' })
+    expect(fakeWorker.messages).toContainEqual(
+      expect.objectContaining({ type: 'input', value: 'help' })
     );
-    expect(fakeWorker.messages).toContain(jasmine.objectContaining({ type: 'reset' }));
+    expect(fakeWorker.messages).toContainEqual(expect.objectContaining({ type: 'reset' }));
   });
 
   it('reports worker errors and terminates old workers when loading a new game', () => {
@@ -149,13 +149,13 @@ describe('PythonGameRuntimeService', () => {
     fakeWorker.dispatchError('Worker crashed');
 
     expect(service.error()).toBe('Worker crashed');
-    expect(service.loading()).toBeFalse();
+    expect(service.loading()).toBe(false);
 
     const firstWorker = fakeWorker;
     fakeWorker = new FakeWorker();
     service.load('guessing-game');
 
-    expect(firstWorker.terminated).toBeTrue();
+    expect(firstWorker.terminated).toBe(true);
     expect(fakeWorker.messages).toEqual([
       { type: 'load', gameId: 'guessing-game' },
     ]);

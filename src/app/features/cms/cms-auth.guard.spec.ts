@@ -28,14 +28,14 @@ describe('cmsAuthGuard', () => {
           useValue: {
             loadPrincipal: () => of(principal),
             isAdmin: () => true,
-            signIn: jasmine.createSpy('signIn'),
+            signIn: vi.fn().mockName('signIn'),
           },
         },
       ],
     });
 
     runGuard().subscribe((result) => {
-      expect(result).toBeTrue();
+      expect(result).toBe(true);
       done();
     });
   });
@@ -56,20 +56,20 @@ describe('cmsAuthGuard', () => {
           useValue: {
             loadPrincipal: () => of(principal),
             isAdmin: () => false,
-            signIn: jasmine.createSpy('signIn'),
+            signIn: vi.fn().mockName('signIn'),
           },
         },
       ],
     });
 
     runGuard().subscribe((result) => {
-      expect(result instanceof UrlTree).toBeTrue();
+      expect(result instanceof UrlTree).toBe(true);
       done();
     });
   });
 
   it('starts GitHub sign-in when no principal is present', (done) => {
-    const signIn = jasmine.createSpy('signIn');
+    const signIn = vi.fn().mockName('signIn');
 
     TestBed.configureTestingModule({
       providers: [
@@ -86,7 +86,7 @@ describe('cmsAuthGuard', () => {
     });
 
     runGuard().subscribe((result) => {
-      expect(result).toBeFalse();
+      expect(result).toBe(false);
       expect(signIn).toHaveBeenCalled();
       done();
     });

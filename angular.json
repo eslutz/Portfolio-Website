@@ -112,45 +112,10 @@
           }
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
             "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "css",
-            "assets": [
-              "src/favicon.ico",
-              "src/sitemap.xml",
-              "src/robots.txt",
-              {
-                "glob": "**/*",
-                "input": "src/assets",
-                "output": "assets",
-                "ignore": [
-                  "**/.DS_Store",
-                  "**/__pycache__/**",
-                  "**/*.pyc"
-                ]
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/pyodide",
-                "output": "assets/pyodide",
-                "ignore": [
-                  "**/*.d.ts",
-                  "**/*.html",
-                  "**/*.map",
-                  "README.md",
-                  "package.json"
-                ]
-              }
-            ],
-            "styles": [
-              "src/styles/styles.css"
-            ],
-            "scripts": []
+            "runner": "vitest"
           }
         }
       }
