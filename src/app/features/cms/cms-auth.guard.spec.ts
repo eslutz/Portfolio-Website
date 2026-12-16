@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, UrlTree } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 
 import { ClientPrincipal, CmsAuthService } from './cms-auth.service';
 import { cmsAuthGuard } from './cms-auth.guard';
@@ -12,7 +12,7 @@ describe('cmsAuthGuard', () => {
     );
   }
 
-  it('allows the GitHub admin through', (done) => {
+  it('allows the GitHub admin through', async () => {
     const principal: ClientPrincipal = {
       identityProvider: 'github',
       userId: '1',
@@ -34,13 +34,11 @@ describe('cmsAuthGuard', () => {
       ],
     });
 
-    runGuard().subscribe((result) => {
-      expect(result).toBe(true);
-      done();
-    });
+    const result = await firstValueFrom(runGuard());
+    expect(result).toBe(true);
   });
 
-  it('redirects an authenticated non-admin user away from the CMS', (done) => {
+  it('redirects an authenticated non-admin user away from the CMS', async () => {
     const principal: ClientPrincipal = {
       identityProvider: 'github',
       userId: '2',
@@ -62,13 +60,11 @@ describe('cmsAuthGuard', () => {
       ],
     });
 
-    runGuard().subscribe((result) => {
-      expect(result instanceof UrlTree).toBe(true);
-      done();
-    });
+    const result = await firstValueFrom(runGuard());
+    expect(result instanceof UrlTree).toBe(true);
   });
 
-  it('starts GitHub sign-in when no principal is present', (done) => {
+  it('starts GitHub sign-in when no principal is present', async () => {
     const signIn = vi.fn().mockName('signIn');
 
     TestBed.configureTestingModule({
@@ -85,10 +81,8 @@ describe('cmsAuthGuard', () => {
       ],
     });
 
-    runGuard().subscribe((result) => {
-      expect(result).toBe(false);
-      expect(signIn).toHaveBeenCalled();
-      done();
-    });
+    const result = await firstValueFrom(runGuard());
+    expect(result).toBe(false);
+    expect(signIn).toHaveBeenCalled();
   });
 });
