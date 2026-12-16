@@ -195,6 +195,20 @@ jobs:
           npm run build
           cp staticwebapp.config.json dist/portfolio/browser/staticwebapp.config.json
 
+      # Diagnostic draft only: bypass Oryx API build, not the Azure hosting check.
+      - name: Set up .NET for prebuilt API control
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '10.0.200'
+
+      - name: Publish and verify API package for control
+        run: |
+          dotnet publish api/PortfolioApi.csproj -c Release -o diagnostic-api-publish
+          test -s diagnostic-api-publish/functions.metadata
+          test -s diagnostic-api-publish/host.json
+          test -s diagnostic-api-publish/PortfolioApi.dll
+          sha256sum diagnostic-api-publish/{functions.metadata,host.json,PortfolioApi.dll}
+
       - name: Build and deploy preview
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -202,7 +216,8 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
           app_location: dist/portfolio/browser
-          api_location: api
+          api_location: diagnostic-api-publish
+          skip_api_build: true
           output_location: ''
           skip_app_build: true
 
